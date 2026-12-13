@@ -313,6 +313,11 @@
             <div id="competitionList" class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
                 <!-- Populated via JS with all 7 fields -->
             </div>
+            <div class="text-center max-w-3xl mx-auto mt-12">
+                <button onclick="openModal('registerModal')" class="hidden sm:inline-flex items-center px-5 py-2.5 rounded-xl bg-gradient-to-r from-aeo-indigo to-aeo-periwinkle hover:opacity-95 text-white font-bold text-sm shadow-lg shadow-aeo-indigo/25 transition-all transform hover:-translate-y-0.5">
+                        Choose your field, challenge your abilities, and showcase what makes you unique ! <i class="fa-solid ml-2 text-xs"></i>
+                </button>  
+            </div>
         </div>
     </section>
 
@@ -339,10 +344,10 @@
                     <div class="p-6 rounded-2xl bg-white border border-aeo-sky/80 hover:border-aeo-periwinkle transition-colors flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 shadow-sm">
                         <div>
                             <h3 class="font-display font-bold text-lg text-aeo-deep">Registration Opens</h3>
-                            <p class="text-sm text-slate-600">Early bird & regular registration portal opens for all fields.</p>
+                            <p class="text-sm text-slate-600">Early bird registration period for all fields</p>
                         </div>
                         <span class="inline-flex items-center px-4 py-1.5 rounded-xl bg-aeo-ice text-aeo-indigo font-bold text-sm shrink-0">
-                            <i class="fa-regular fa-calendar mr-2"></i> [Insert Date]
+                            <i class="fa-regular fa-calendar mr-2"></i> 20 December 2026
                         </span>
                     </div>
                 </div>
@@ -353,10 +358,10 @@
                     <div class="p-6 rounded-2xl bg-white border border-aeo-sky/80 hover:border-aeo-periwinkle transition-colors flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 shadow-sm">
                         <div>
                             <h3 class="font-display font-bold text-lg text-aeo-deep">Registration Closes</h3>
-                            <p class="text-sm text-slate-600">Final deadline for participant registration & payment verification.</p>
+                            <p class="text-sm text-slate-600">Final deadline for registration</p>
                         </div>
                         <span class="inline-flex items-center px-4 py-1.5 rounded-xl bg-aeo-ice text-aeo-indigo font-bold text-sm shrink-0">
-                            <i class="fa-regular fa-calendar mr-2"></i> [Insert Date]
+                            <i class="fa-regular fa-calendar mr-2"></i> 25 January 2026
                         </span>
                     </div>
                 </div>
@@ -367,38 +372,52 @@
                     <div class="p-6 rounded-2xl bg-white border border-aeo-sky/80 hover:border-aeo-periwinkle transition-colors flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 shadow-sm">
                         <div>
                             <h3 class="font-display font-bold text-lg text-aeo-deep">Pre-Competition Activities</h3>
-                            <p class="text-sm text-slate-600">Technical meetings, coaching clinics, and opening briefing.</p>
+                            <p class="text-sm text-slate-600">Includes Technical Meetings and Coaching Clinic for ZOOM format competitions</p>
                         </div>
                         <span class="inline-flex items-center px-4 py-1.5 rounded-xl bg-aeo-ice text-aeo-indigo font-bold text-sm shrink-0">
-                            <i class="fa-regular fa-calendar mr-2"></i> [Insert Date]
+                            <i class="fa-regular fa-calendar mr-2"></i> 8-15 February 2027
                         </span>
                     </div>
                 </div>
 
-                <!-- Step 4 -->
+                <!-- + Step 4 -->
                 <div class="relative pl-8 sm:pl-10">
-                    <span class="absolute -left-3.5 top-1 w-7 h-7 rounded-full bg-aeo-indigo text-white flex items-center justify-center text-xs font-bold ring-4 ring-aeo-canvas shadow">4</span>
-                    <div class="p-6 rounded-2xl bg-aeo-ice/80 border border-aeo-periwinkle hover:border-aeo-indigo transition-colors flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 shadow-sm">
+                    <span class="absolute -left-3.5 top-1 w-7 h-7 rounded-full bg-aeo-periwinkle text-white flex items-center justify-center text-xs font-bold ring-4 ring-aeo-canvas shadow">3</span>
+                    <div class="p-6 rounded-2xl bg-white border border-aeo-sky/80 hover:border-aeo-periwinkle transition-colors flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 shadow-sm">
                         <div>
-                            <h3 class="font-display font-bold text-lg text-aeo-deep">Competition Period</h3>
-                            <p class="text-sm text-slate-700">Preliminary rounds, semifinals, and grand finals across all fields.</p>
+                            <h3 class="font-display font-bold text-lg text-aeo-deep">Opening Ceremony</h3>
+                            <p class="text-sm text-slate-600">Officially opens the 2027 ASIAN ENGLISH OLYMPICS</p>
                         </div>
-                        <span class="inline-flex items-center px-4 py-1.5 rounded-xl bg-aeo-indigo text-white font-bold text-sm shrink-0">
-                            <i class="fa-regular fa-calendar mr-2"></i> [Insert Date]
+                        <span class="inline-flex items-center px-4 py-1.5 rounded-xl bg-aeo-ice text-aeo-indigo font-bold text-sm shrink-0">
+                            <i class="fa-regular fa-calendar mr-2"></i> 16 February 2027
                         </span>
                     </div>
                 </div>
 
                 <!-- Step 5 -->
                 <div class="relative pl-8 sm:pl-10">
+                    <span class="absolute -left-3.5 top-1 w-7 h-7 rounded-full bg-aeo-indigo text-white flex items-center justify-center text-xs font-bold ring-4 ring-aeo-canvas shadow">4</span>
+                    <div class="p-6 rounded-2xl bg-aeo-ice/80 border border-aeo-periwinkle hover:border-aeo-indigo transition-colors flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 shadow-sm">
+                        <div>
+                            <h3 class="font-display font-bold text-lg text-aeo-deep">Competition Days</h3>
+                            <p class="text-sm text-slate-700">Days where the competitions from all fields take place</p>
+                        </div>
+                        <span class="inline-flex items-center px-4 py-1.5 rounded-xl bg-aeo-indigo text-white font-bold text-sm shrink-0">
+                            <i class="fa-regular fa-calendar mr-2"></i> 17 - 26 February 2027
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Step 6 -->
+                <div class="relative pl-8 sm:pl-10">
                     <span class="absolute -left-3.5 top-1 w-7 h-7 rounded-full bg-aeo-deep text-white flex items-center justify-center text-xs font-bold ring-4 ring-aeo-canvas shadow">5</span>
                     <div class="p-6 rounded-2xl bg-white border border-aeo-sky/80 hover:border-aeo-periwinkle transition-colors flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 shadow-sm">
                         <div>
                             <h3 class="font-display font-bold text-lg text-aeo-deep">Closing Ceremony</h3>
-                            <p class="text-sm text-slate-600">Awarding night and celebration of AEO 2027 champions.</p>
+                            <p class="text-sm text-slate-600">Winner announcement and official closing of the 2027 ASIAN ENGLISH OLYMPICS </p>
                         </div>
                         <span class="inline-flex items-center px-4 py-1.5 rounded-xl bg-aeo-lavender/40 text-aeo-deep font-bold text-sm shrink-0">
-                            <i class="fa-regular fa-calendar mr-2"></i> [Insert Date]
+                            <i class="fa-regular fa-calendar mr-2"></i> 27 February 2027 
                         </span>
                     </div>
                 </div>
@@ -585,11 +604,11 @@
                     <div>
                         <label class="block text-xs font-bold uppercase text-aeo-deep mb-1">Competition Field</label>
                         <select id="modalFieldSelect" class="w-full px-4 py-2.5 rounded-xl border border-aeo-sky focus:ring-2 focus:ring-aeo-indigo focus:outline-none text-sm bg-white">
-                            <option>1. Debate (Offline)</option>
-                            <option>2. Storytelling (Online)</option>
-                            <option>3. Spelling Bee (Online)</option>
-                            <option>4. Speech (Online)</option>
-                            <option>5. Newscasting (Online)</option>
+                            <option>1. Debate</option>
+                            <option>2. Storytelling</option>
+                            <option>3. Spelling Bee</option>
+                            <option>4. Speech</option>
+                            <option>5. Newscasting</option>
                             <option>6. Short Story Writing</option>
                             <option>7. Radio Drama</option>
                         </select>
@@ -691,63 +710,70 @@
                 title: 'DEBATE',
                 icon: 'fa-scale-balanced',
                 description: 'Challenge ideas, defend your arguments, and engage in meaningful discussions. Develop your critical thinking, public speaking, and negotiation skills through competitive debate.',
-                format: 'Offline',
-                fee: 'IDR [Insert Fee] / Team',
-                hasExtraDetails: true
+                format: 'Online Zoom',
+                fee: 'IDR 500.000 / Team',
+                hasExtraDetails: true,
+                TeamFormat: 'Team of 2'
             },
             {
                 number: '2',
                 title: 'STORYTELLING',
                 icon: 'fa-book-open-reader',
                 description: 'Bring stories to life through creativity, expression, and captivating delivery. Let your imagination take the spotlight and connect with your audience.',
-                format: 'Online',
-                fee: 'IDR [Insert Fee] / Participant',
-                hasExtraDetails: false
+                format: 'ONLINE ZOOM',
+                fee: 'IDR 320.000 / Participant',
+                hasExtraDetails: false,
+                TeamFormat: 'Individual'
             },
             {
                 number: '3',
                 title: 'SPELLING BEE',
                 icon: 'fa-spell-check',
                 description: 'Showcase your vocabulary and spelling accuracy in a challenging competition that tests your knowledge, focus, and confidence.',
-                format: 'Online',
-                fee: 'IDR [Insert Fee] / Participant',
-                hasExtraDetails: false
+                format: 'ONLINE ZOOM',
+                fee: 'IDR 320.000 / Participant',
+                hasExtraDetails: false,
+                TeamFormat: 'Individual'
             },
             {
                 number: '4',
                 title: 'SPEECH',
                 icon: 'fa-microphone-lines',
                 description: 'Express your thoughts, deliver meaningful messages, and inspire others through the power of spoken English.',
-                format: 'Online',
-                fee: 'IDR [Insert Fee] / Participant',
-                hasExtraDetails: false
+                format: 'ONLINE ZOOM',
+                fee: 'IDR 300.000 / Participant',
+                hasExtraDetails: false,
+                TeamFormat: 'Individual'
             },
             {
                 number: '5',
                 title: 'NEWCASTING',
                 icon: 'fa-tv',
                 description: 'Step into the role of a news presenter! Demonstrate your communication skills, confidence, and ability to deliver information clearly and professionally.',
-                format: 'Online',
-                fee: 'IDR [Insert Fee] / Participant',
-                hasExtraDetails: false
+                format: 'ONLINE ZOOM',
+                fee: 'IDR 300.000 / Participant',
+                hasExtraDetails: false,
+                TeamFormat: 'Individual'
             },
             {
                 number: '6',
                 title: 'SHORT STORY WRITING',
                 icon: 'fa-pen-nib',
                 description: 'Craft compelling narratives, vivid characters, and unforgettable worlds through creative written English.',
-                format: 'Online',
-                fee: 'IDR [Insert Fee] / Participant',
-                hasExtraDetails: false
+                format: 'ONLINE SUBMISSION',
+                fee: 'IDR 250.000 / Participant',
+                hasExtraDetails: false,
+                TeamFormat: 'Individual'
             },
             {
                 number: '7',
                 title: 'RADIO DRAMA',
                 icon: 'fa-radio',
                 description: 'Collaborate to produce an immersive audio story combining voice acting, scriptwriting, and dynamic sound effects.',
-                format: 'Online',
-                fee: 'IDR [Insert Fee] / Team',
-                hasExtraDetails: false
+                format: 'ONLINE SUBMISSION',
+                fee: 'IDR 350.000 / Team',
+                hasExtraDetails: false,
+                TeamFormat: 'Team of 4-5'
             }
         ];
 
@@ -779,40 +805,19 @@
                     </p>
 
                     <div class="p-3.5 rounded-2xl bg-aeo-canvas border border-aeo-sky/70 flex items-center justify-between text-sm mb-5">
-                        <span class="text-slate-600 font-bold">Registration Fee:</span>
+                        <span class="text-slate-600 font-bold">Early Bird Registration Fee:</span>
                         <span class="font-bold text-aeo-deep">${comp.fee}</span>
                     </div>
                 </div>
-
-                <div>
-                    <button onclick="toggleCompDetails(${idx})" class="w-full py-3 px-4 rounded-xl bg-aeo-ice hover:bg-aeo-sky/70 text-aeo-deep font-bold text-sm flex items-center justify-center transition-colors">
-                        <span id="compBtnText-${idx}">VIEW DETAILS ▼</span>
-                    </button>
-
-                    <div id="compDetails-${idx}" class="hidden mt-4 pt-4 border-t border-aeo-ice space-y-2.5 text-sm text-slate-700">
-                        <div class="flex justify-between">
-                            <span class="text-slate-500">Competition Timeline:</span>
-                            <span class="font-bold text-aeo-deep">[Insert Timeline]</span>
-                        </div>
-                        ${comp.hasExtraDetails ? `
-                        <div class="flex justify-between">
-                            <span class="text-slate-500">Eligibility:</span>
-                            <span class="font-bold text-aeo-deep">[Insert Eligibility]</span>
-                        </div>
-                        <div class="flex justify-between">
-                            <span class="text-slate-500">Team Composition:</span>
-                            <span class="font-bold text-aeo-deep">[Insert Team Composition]</span>
-                        </div>` : ''}
-                        <div class="pt-2">
-                            <button onclick="showToast('Downloading ${comp.title} Rulebook PDF...')" class="w-full py-2.5 px-4 rounded-xl bg-aeo-indigo hover:bg-aeo-periwinkle text-white font-bold text-xs uppercase tracking-wider transition-colors flex items-center justify-center">
-                                <i class="fa-solid fa-file-arrow-down mr-2"></i> DOWNLOAD RULEBOOK
-                            </button>
-                        </div>
-                    </div>
+                <div class="flex justify-between">
+                            <span class="text-slate-500">Format:</span>
+                            <span class="font-bold text-aeo-deep">${comp.TeamFormat}</span>
                 </div>
             `;
             competitionList.appendChild(card);
         });
+
+        
 
         function toggleCompDetails(index) {
             const panel = document.getElementById(`compDetails-${index}`);

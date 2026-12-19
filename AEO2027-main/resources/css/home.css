@@ -1,0 +1,690 @@
+.hero-section {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(150px, 22vh, 240px) 24px clamp(160px, 24vh, 260px);
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 22% 28%, rgba(168, 178, 255, 0.36), transparent 46%),
+    radial-gradient(circle at 78% 72%, rgba(145, 160, 252, 0.32), transparent 50%),
+    linear-gradient(180deg, #eef2ff 0%, #f5f6ff 55%, #eef0ff 100%);
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+/* Lapisan cahaya lembut di belakang hero */
+.hero-section::before {
+  content: "";
+  position: absolute;
+  inset: -12%;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 24% 30%, rgba(138, 124, 240, 0.22), transparent 44%),
+    radial-gradient(circle at 78% 68%, rgba(79, 99, 210, 0.18), transparent 48%);
+  animation: heroGlowDrift 11s ease-in-out infinite;
+  will-change: transform;
+}
+
+.hero-container {
+  position: relative;
+  z-index: 1;
+  max-width: 920px;
+  width: 100%;
+  margin: 0 auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Recycle state (dikontrol home.js saat scroll keluar/masuk) */
+.hero-container[data-recycle] {
+  transition:
+    opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.hero-container[data-recycle].is-out-of-view {
+  opacity: 0;
+  transform: translate3d(0, -18px, 0);
+  pointer-events: none;
+}
+
+.hero-container[data-recycle].is-in-view {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  pointer-events: auto;
+}
+
+.hero-eyebrow {
+  margin: 0 0 14px;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #5b638c;
+  animation-delay: 0.05s;
+}
+
+.hero-title {
+  margin: 0;
+  font-size: clamp(32px, 5.4vw, 62px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+  color: #191f52;
+  animation-delay: 0.14s;
+}
+
+.hero-year {
+  color: #6b7ce6;
+}
+
+.hero-tagline {
+  margin: 18px 0 16px;
+  font-size: clamp(15px, 2vw, 22px);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #4f63d2;
+  animation-delay: 0.24s;
+}
+
+.hero-subtitle {
+  margin: 0 0 34px;
+  max-width: 560px;
+  font-size: clamp(14.5px, 1.45vw, 16.5px);
+  line-height: 1.65;
+  color: #4a527a;
+  animation-delay: 0.32s;
+}
+
+/* Stagger masuk saat halaman dibuka (hanya saat belum di-recycle keluar) */
+.hero-container:not(.is-out-of-view) .hero-eyebrow,
+.hero-container:not(.is-out-of-view) .hero-title,
+.hero-container:not(.is-out-of-view) .hero-tagline,
+.hero-container:not(.is-out-of-view) .hero-subtitle,
+.hero-container:not(.is-out-of-view) .hero-actions,
+.hero-container:not(.is-out-of-view) .hero-period-pill {
+  animation-name: heroFadeUp;
+  animation-duration: 0.7s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-fill-mode: both;
+}
+
+/* Action Buttons */
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  animation-delay: 0.38s;
+}
+
+.hero-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 24px;
+  border-radius: 12px;
+  font-size: 13.5px;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.24s ease,
+    border-color 0.24s ease;
+}
+
+.hero-btn--primary {
+  color: #ffffff;
+  background: linear-gradient(135deg, #4f63d2 0%, #6b7ce6 100%);
+  box-shadow: 0 10px 24px rgba(79, 99, 210, 0.28);
+}
+
+.hero-btn--primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(79, 99, 210, 0.36);
+}
+
+.hero-btn--secondary {
+  color: #191f52;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(79, 99, 210, 0.22);
+  box-shadow: 0 6px 18px rgba(25, 31, 82, 0.05);
+}
+
+.hero-btn--secondary:hover {
+  background: #ffffff;
+  border-color: rgba(79, 99, 210, 0.42);
+  transform: translateY(-2px);
+}
+
+.hero-btn-icon {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  transition: transform 0.22s ease;
+}
+
+.hero-btn--secondary:hover .hero-btn-icon {
+  transform: translateY(-1px) scale(1.04);
+}
+
+.hero-btn:active {
+  transform: translateY(0) scale(0.985);
+}
+
+/* Registration Period Pill */
+.hero-period-pill {
+  margin-top: 26px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(79, 99, 210, 0.16);
+  color: #3e4670;
+  font-size: 12.5px;
+  line-height: 1.4;
+  backdrop-filter: blur(8px);
+  animation-delay: 0.46s;
+}
+
+.hero-period-pill strong {
+  color: #191f52;
+  font-weight: 700;
+}
+
+.hero-period-icon {
+  width: 15px;
+  height: 15px;
+  color: #4f63d2;
+  flex-shrink: 0;
+}
+
+/* Keyframes */
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes heroGlowDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-18px, 12px, 0) scale(1.05);
+  }
+}
+
+/* Hormati prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .hero-section::before {
+    animation: none;
+  }
+
+  .hero-container[data-recycle],
+  .hero-container[data-recycle].is-out-of-view,
+  .hero-container[data-recycle].is-in-view {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    pointer-events: auto;
+  }
+
+  .hero-container:not(.is-out-of-view) .hero-eyebrow,
+  .hero-container:not(.is-out-of-view) .hero-title,
+  .hero-container:not(.is-out-of-view) .hero-tagline,
+  .hero-container:not(.is-out-of-view) .hero-subtitle,
+  .hero-container:not(.is-out-of-view) .hero-actions,
+  .hero-container:not(.is-out-of-view) .hero-period-pill {
+    opacity: 1;
+    animation: none;
+  }
+
+  .hero-btn,
+  .hero-btn-icon {
+    transition: none;
+  }
+}
+
+/* FAQ */
+.faq-section {
+  padding: 88px 24px 96px;
+  background: linear-gradient(180deg, #f4f6ff 0%, #eef1ff 100%);
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+.faq-container {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+/* Scroll lift & recycle untuk FAQ (pasang data-recycle di .faq-container) */
+.faq-container[data-recycle] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.faq-container[data-recycle].is-out-of-view[data-recycle-dir="up"] {
+  opacity: 0;
+  transform: translate3d(0, -36px, 0);
+  pointer-events: none;
+}
+
+.faq-container[data-recycle].is-out-of-view[data-recycle-dir="down"] {
+  opacity: 0;
+  transform: translate3d(0, 36px, 0);
+  pointer-events: none;
+}
+
+.faq-container[data-recycle].is-in-view {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  pointer-events: auto;
+}
+
+.faq-header {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+.faq-badge {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #4f63d2;
+  background: rgba(79, 99, 210, 0.1);
+  border: 1px solid rgba(79, 99, 210, 0.2);
+  margin-bottom: 12px;
+}
+
+.faq-title {
+  margin: 0 0 10px;
+  font-size: clamp(26px, 3.2vw, 38px);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: #191f52;
+}
+
+.faq-subtitle {
+  margin: 0;
+  font-size: 15px;
+  color: #565f89;
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Item tanpa shadow */
+.faq-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid rgba(79, 99, 210, 0.22);
+  box-shadow: none;
+  transition:
+    border-color 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Cahaya kecil lembut saat terbuka (tanpa shadow) */
+.faq-item::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    420px circle at var(--faq-glow-x, 85%) var(--faq-glow-y, 0%),
+    rgba(107, 124, 230, 0.16),
+    rgba(79, 99, 210, 0.05) 48%,
+    transparent 75%
+  );
+  transition: opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.faq-item.is-open {
+  border-color: rgba(79, 99, 210, 0.45);
+  background: #fbfcff;
+}
+
+.faq-item.is-open::before {
+  opacity: 1;
+}
+
+.faq-trigger {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 22px;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.faq-trigger:focus-visible {
+  outline: 2px solid rgba(79, 99, 210, 0.55);
+  outline-offset: -2px;
+  border-radius: 14px;
+}
+
+.faq-question {
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: #191f52;
+  transition: color 0.22s ease;
+}
+
+.faq-item.is-open .faq-question {
+  color: #394cc2;
+}
+
+.faq-chevron {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  color: #4f63d2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(0deg);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.faq-item.is-open .faq-chevron {
+  transform: rotate(180deg);
+}
+
+/* Animasi buka/tutup panel jawaban */
+.faq-panel {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.faq-item.is-open .faq-panel {
+  grid-template-rows: 1fr;
+}
+
+.faq-answer {
+  min-height: 0;
+  overflow: hidden;
+  padding: 0 22px;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: #4a527a;
+  opacity: 0;
+  transform: translate3d(0, -6px, 0);
+  transition:
+    padding-top 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    padding-bottom 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.22s ease,
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.faq-item.is-open .faq-answer {
+  padding-top: 14px;
+  padding-bottom: 18px;
+  border-top: 1px solid rgba(79, 99, 210, 0.14);
+  background: rgba(238, 242, 255, 0.55);
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition-delay: 0.04s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-container[data-recycle],
+  .faq-container[data-recycle].is-out-of-view,
+  .faq-container[data-recycle].is-in-view {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    pointer-events: auto;
+  }
+
+  .faq-item,
+  .faq-item::before,
+  .faq-question,
+  .faq-chevron,
+  .faq-panel,
+  .faq-answer {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   Invitation Letter Section (Scoped, No Box-Shadow)
+   ========================================================================== */
+.invitation-section {
+  padding: 88px 24px 88px;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+.invitation-container {
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.invitation-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 36px;
+  padding: 48px 52px;
+  border-radius: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background:
+    radial-gradient(circle at 86% 18%, rgba(165, 180, 252, 0.3), transparent 46%),
+    radial-gradient(circle at 12% 88%, rgba(55, 70, 175, 0.38), transparent 52%),
+    linear-gradient(125deg, #3b5bdb 0%, #4c5fd5 48%, #5f6ce0 100%);
+  color: #ffffff;
+  box-shadow: none;
+
+  /* Scroll lift animation */
+  opacity: 0;
+  transform: translate3d(0, 28px, 0) scale(0.985);
+  will-change: transform, opacity;
+  transition:
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.invitation-section[data-recycle-state='visible'] .invitation-card,
+.invitation-card.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.invitation-content {
+  max-width: 610px;
+}
+
+.invitation-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #f4f6ff;
+}
+
+.invitation-badge svg {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+}
+
+.invitation-title {
+  margin: 18px 0 10px;
+  font-size: clamp(28px, 3.6vw, 40px);
+  line-height: 1.14;
+  letter-spacing: -0.025em;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.invitation-lead {
+  margin: 0 0 12px;
+  font-size: 15px;
+  line-height: 1.55;
+  font-weight: 700;
+  color: #eef1ff;
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+.invitation-desc {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.7;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.9);
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+.invitation-action {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
+
+.invitation-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 14px 28px;
+  border-radius: 14px;
+  background: #ffffff;
+  color: #394cc2;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: none;
+  transform: translate3d(0, 0, 0);
+  transition:
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.invitation-btn:hover {
+  transform: translate3d(0, -2px, 0);
+  background: #f3f5ff;
+  color: #29389c;
+}
+
+.invitation-btn:active {
+  transform: translate3d(0, 0, 0) scale(0.98);
+}
+
+.invitation-btn:focus-visible {
+  outline: 2.5px solid #ffffff;
+  outline-offset: 3px;
+}
+
+.invitation-btn-arrow {
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.invitation-btn:hover .invitation-btn-arrow {
+  transform: translateX(3px);
+}
+
+@media (max-width: 900px) {
+  .invitation-card {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 28px;
+    padding: 36px 28px;
+    border-radius: 24px;
+  }
+
+  .invitation-content {
+    max-width: none;
+  }
+
+  .invitation-action {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 520px) {
+  .invitation-section {
+    padding: 56px 16px 72px;
+  }
+
+  .invitation-card {
+    padding: 28px 22px;
+  }
+
+  .invitation-btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .invitation-card,
+  .invitation-btn,
+  .invitation-btn-arrow {
+    opacity: 1;
+    transition: none;
+    transform: none;
+    will-change: auto;
+  }
+
+  .invitation-btn:hover,
+  .invitation-btn:active,
+  .invitation-btn:hover .invitation-btn-arrow {
+    transform: none;
+  }
+}

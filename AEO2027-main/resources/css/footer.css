@@ -1,0 +1,207 @@
+/* Footer */
+.aeo-footer {
+  margin-top: 64px;
+  color: #ffffff;
+  background:
+    radial-gradient(circle at 85% 15%, rgba(161, 149, 247, 0.28), transparent 45%),
+    linear-gradient(135deg, #1b2254 0%, #273278 55%, #37439c 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.footer-container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 56px 32px 28px;
+}
+
+.footer-top {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1.1fr;
+  gap: 40px;
+  padding-bottom: 36px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+/* Kolom Kiri */
+.footer-title {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin-bottom: 8px;
+}
+
+.footer-tagline {
+  font-size: 14px;
+  color: rgba(219, 226, 255, 0.88);
+  margin-bottom: 18px;
+}
+
+.footer-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.footer-socials a {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 700;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.footer-socials a:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.24);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+/* Kolom Tengah & Kanan */
+.footer-heading {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(219, 226, 255, 0.75);
+  margin-bottom: 14px;
+}
+
+.footer-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-links a {
+  color: rgba(255, 255, 255, 0.9);
+  text-decoration: none;
+  font-size: 14px;
+  transition: color 0.2s ease;
+}
+
+.footer-links a:hover {
+  color: #c7d2fe;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer-org-name {
+  font-size: 14.5px;
+  font-weight: 600;
+  margin: 0 0 4px;
+}
+
+.footer-org-sub {
+  font-size: 13.5px;
+  color: rgba(219, 226, 255, 0.82);
+  margin: 0 0 16px;
+}
+
+.footer-top-btn {
+  display: inline-block;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #ffffff;
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.footer-top-btn:hover {
+  background: rgba(255, 255, 255, 0.24);
+  transform: translateY(-1px);
+}
+
+/* Baris Bawah */
+.footer-bottom {
+  padding-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  font-size: 12.5px;
+  color: rgba(219, 226, 255, 0.75);
+}
+
+.footer-credit {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* Transisi naik pelan untuk isi footer */
+.aeo-footer .footer-top > *,
+.aeo-footer .footer-bottom {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+/* Stagger halus antar kolom */
+.aeo-footer .footer-top > *:nth-child(2) {
+  transition-delay: 0.08s;
+}
+
+.aeo-footer .footer-top > *:nth-child(3) {
+  transition-delay: 0.16s;
+}
+
+.aeo-footer .footer-bottom {
+  transition-delay: 0.22s;
+}
+
+.aeo-footer.is-visible .footer-top > *,
+.aeo-footer.is-visible .footer-bottom {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Hindari bentrok transition-delay dengan hover tombol & link */
+.footer-socials a,
+.footer-links a,
+.footer-top-btn {
+  transition-delay: 0s;
+}
+
+.footer-social-icon {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  display: block;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.footer-social-icon:hover {
+  transform: scale(1.1);
+  opacity: 0.85;
+}
+
+.youtube-social-icon {
+    width: 35px;
+    height: 35px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aeo-footer .footer-top > *,
+  .aeo-footer .footer-bottom {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    transition-delay: 0s;
+  }
+}

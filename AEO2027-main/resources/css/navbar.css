@@ -1,0 +1,111 @@
+/* Sticky Navigation Bar */
+html,
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+.body {
+    padding-top: 90px;
+}
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  margin: 0;
+  padding: 12px 32px;
+  background: rgba(238, 242, 255, 0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(79, 99, 210, 0.12);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.logo img {
+  height: 42px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.Navlinks {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 32px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.Navlinks a {
+  position: relative;
+  text-decoration: none;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #1f2460;
+  padding: 6px 2px;
+  transition: color 0.2s ease;
+}
+
+.Navlinks a:hover,
+.Navlinks a.is-active {
+  color: #4f63d2;
+}
+
+.Navlinks a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  border-radius: 999px;
+  background: #4f63d2;
+  transition: width 0.2s ease;
+}
+
+.Navlinks a:hover::after,
+.Navlinks a.is-active::after {
+  width: 100%;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  nav {
+    justify-content: space-between;
+  }
+
+  .logo img {
+    height: 34px;
+  }
+
+  .Navlinks {
+    position: static;
+    transform: none;
+    gap: 16px;
+  }
+
+  .Navlinks::-webkit-scrollbar {
+    display: none;
+  }
+
+  .Navlinks a {
+    font-size: 13px;
+    white-space: nowrap;
+  }
+}
